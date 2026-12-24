@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="ko">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./180.png">
+<link rel="icon" href="./192.png">
+<meta name="theme-color" content="#f7f4ed">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="하루 한 장">
+<title>하루 한 장 · 오늘의 할 일</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f7f4ed;color:#333d35;font:15px/1.55 "Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.4px}main{max-width:620px;margin:auto;padding:32px 16px 60px}nav,header,.row,form,footer,.between,.actions{display:flex;align-items:center;gap:9px}nav,footer,.between{justify-content:space-between}nav{margin-bottom:20px}b.logo{font-size:20px;display:flex;gap:9px;align-items:center}button,input{font:inherit;color:inherit;letter-spacing:inherit}button,.file{background:transparent;border:0;border-radius:12px;cursor:pointer;padding:10px 13px;font-weight:600;white-space:nowrap}button:hover,.file:hover{background:#00000009}button:disabled{opacity:.3;cursor:default}button:focus-visible,input:focus-visible{outline:3px solid #dca455}nav button,footer button,.file{font-size:13px;color:#59665b;padding:9px}article{border-radius:24px;background:white;box-shadow:0 10px 36px #44351c0a;border:1px solid #e9e6db;overflow:hidden}section{background:#e1eddf;padding:25px 26px 21px;position:relative}header{justify-content:space-between}h1{font-size:27px;letter-spacing:-1.5px;margin:4px 0 10px}#date{font-size:14px;color:#45624e;font-weight:bold}#progress{font-size:14px;color:#345d44}.track{height:7px;background:#ffffffbf;border-radius:8px;margin-top:17px;overflow:hidden}#fill{background:#487858;height:100%;transition:width .25s;border-radius:8px}.paper{padding:21px 24px 12px}form{margin:0 0 16px}input{background:#f8f8f4;border:1px solid #e4e6de;padding:13px;border-radius:12px;min-width:0;flex:1;font-size:16px}.primary,.primary:hover{background:#356347;color:white;padding:13px 19px}.primary:hover{background:#294e37}.row{border-bottom:1px solid #eeeae3;min-height:60px;padding:9px 0}.row:last-child{border:0}.check{width:25px;height:25px;border-radius:9px;border:2px solid #c1cbbc;padding:0;flex:none;display:grid;place-items:center;color:white}.done .check{background:#62866a;border-color:#62866a}.task{flex:1;min-width:0;text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;font-size:16px;padding:7px 3px;font-weight:500}.done .task{text-decoration:line-through;color:#858c85}.badge{font-size:11px;background:#fff1d9;color:#8a551e;border-radius:7px;padding:3px 6px}.more{color:#788178;padding:10px 6px;letter-spacing:2px}.empty{text-align:center;padding:38px 0 48px;color:#778479;font-size:14px}.empty strong{display:block;font-size:17px;color:#4f6656;margin:10px auto 4px}.between{font-size:13px;color:#68766a}.between button{font-size:13px;padding:7px 5px}footer{margin:9px 0;flex-wrap:wrap;gap:2px}.note{font-size:12px;text-align:center;color:#70786e;margin:7px 0}dialog{border:0;border-radius:20px;padding:22px;width:min(420px,92vw);color:inherit;max-height:85vh}dialog::backdrop{background:#1b2a2160}h2{font-size:19px;margin:0 0 14px}dialog input{width:100%}.actions{justify-content:flex-end;margin-top:17px;flex-wrap:wrap}.danger{color:#af403a;margin-right:auto}#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#283e31;color:white;border-radius:16px;padding:12px 20px;font-size:14px;width:max-content;max-width:90vw;z-index:3}#warning{background:#ffe3cf;color:#893321;padding:12px;border-radius:10px;margin:12px 0}.history{display:flex;width:100%;justify-content:space-between;border-bottom:1px solid #eee;font-size:14px}.history span{color:#63836e}[hidden]{display:none!important}
+@media(max-width:450px){main{padding:18px 10px}.paper,section{padding:17px 15px}h1{font-size:23px}header svg{width:95px}footer button,.file{padding:8px 5px;font-size:12px}.row{gap:7px}}
+body{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}button{touch-action:manipulation;min-height:44px}.check{min-height:25px}#offline{color:#376849}#toast{bottom:calc(24px + env(safe-area-inset-bottom))}
+</style>
+<main>
+<nav><b class="logo"><svg width="30" height="30" viewBox="-16 -16 32 32"><g fill="#e99572"><circle cy="-8" r="7"/><circle cx="8" cy="-2" r="7"/><circle cx="-8" cy="-2" r="7"/><circle cx="-5" cy="7" r="7"/><circle cx="5" cy="7" r="7"/></g><circle r="5" fill="#fff1ad"/></svg>하루 한 장</b><button id="history">▤ 날짜별 기록</button></nav>
+<div id="warning" hidden role="alert">브라우저에 저장할 수 없어. 창을 닫기 전에 전체 백업을 받아줘.</div>
+<article>
+<section><header><div><div id="date"></div><h1 id="heading">오늘의 할 일</h1><div id="progress" aria-live="polite"></div></div>
+<svg width="120" height="100" viewBox="0 0 120 100" aria-hidden="true">
+<ellipse cx="61" cy="92" rx="41" ry="5" fill="#c9ddc8"/>
+<path d="M59 71Q64 48 56 27" stroke="#46744c" stroke-width="4" fill="none"/>
+<path d="M61 64Q31 63 29 41Q54 40 61 64M60 58Q64 32 91 38Q86 57 60 58" fill="#679862"/>
+<g fill="#fffdf3"><ellipse cx="54" cy="14" rx="10" ry="14"/><ellipse cx="54" cy="36" rx="10" ry="14"/><ellipse cx="42" cy="25" rx="14" ry="10"/><ellipse cx="66" cy="25" rx="14" ry="10"/></g>
+<circle cx="54" cy="25" r="10" fill="#ffbf52"/>
+<path d="M37 65H83L78 87Q77 93 70 93H50Q43 93 42 87Z" fill="#ec9975"/><rect x="33" y="61" width="54" height="10" rx="5" fill="#f7aa83"/>
+<g fill="#593f33"><circle cx="52" cy="78" r="2"/><circle cx="68" cy="78" r="2"/></g><path d="M57 81Q60 85 63 81" stroke="#593f33" stroke-width="2" fill="none" stroke-linecap="round"/>
+<path d="M99 12l2 8 7 2-7 2-2 8-2-8-7-2 7-2ZM18 51l2 6 5 2-5 2-2 6-2-6-5-2 5-2Z" fill="#ecae47"/></svg>
+</header><div class="track"><div id="fill"></div></div></section>
+<div class="paper">
+<form id="add"><input id="new" placeholder="할 일을 적어 주세요" maxlength="1000" autocomplete="off" aria-label="새 할 일"><button class="primary">＋ 추가</button></form>
+<div class="between"><b id="count"></b><button id="toggle">완료 숨기기</button></div>
+<div id="list"></div>
+</div></article>
+<footer><button id="daySave">↓ 하루 메모 저장</button><button id="backup">↓ 전체 백업</button><button id="restore">↑ 복원</button><input type="file" id="file" accept=".json,application/json" hidden></footer>
+<p class="note">매일 아침 8시, 끝내지 못한 일은 다음 날로 이어져요.</p>
+<p class="note">이 기기의 앱 또는 브라우저에만 자동 저장돼요. 가끔 전체 백업을 받아 두세요.</p>
+<p class="note" id="offline" role="status"></p><p class="note" id="tip" hidden>Safari에서 공유 → 홈 화면에 추가 → 웹 앱으로 열기<br>설치 후 홈 화면 아이콘에서 목록을 작성해 주세요.</p></main>
+<dialog id="modal"></dialog><div id="toast" hidden role="status"></div>
+<script>
+const $=id=>document.getElementById(id),KEY='haru-note-v1';
+function day(now=new Date()){
+ let d=new Date(now);if(d.getHours()<8)d.setDate(d.getDate()-1);
+ return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
+}
+function label(k){return new Date(k+'T12:00:00').toLocaleDateString('ko-KR',{year:'numeric',month:'long',day:'numeric',weekday:'short'})}
+function valid(o){return o&&o.version===1&&o.days&&typeof o.days==='object'&&!Array.isArray(o.days)&&Object.hasOwn(o.days,o.current)&&Object.entries(o.days).every(([k,a])=>/^\d{4}-\d\d-\d\d$/.test(k)&&day(new Date(k+'T12:00:00'))===k&&k<=o.current&&Array.isArray(a)&&a.every(t=>t&&typeof t.text==='string'&&typeof t.done==='boolean'&&typeof t.carry==='boolean'))}
+let db={version:1,current:day(),days:{[day()]:[]}},past=null,hide=false,timer,blocked=false;
+try{const raw=localStorage.getItem(KEY);if(raw){const o=JSON.parse(raw);if(!valid(o))throw Error();db=o}}catch{blocked=true;$('warning').hidden=false}
+function save(){try{if(blocked)throw Error();localStorage.setItem(KEY,JSON.stringify(db));$('warning').hidden=true}catch{$('warning').hidden=false}}
+function roll(k=day()){
+ if(k<=db.current)return false;
+ db.days[k]=db.days[db.current].filter(t=>!t.done).map(t=>({...t,carry:true}));
+ db.current=k;save();return true
+}
+function sync(){if(roll()){if($('modal').open)$('modal').close();render();notice('새 하루가 시작됐어요. 남은 일을 이월했어요.')}}
+function notice(s){$('toast').textContent=s;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,3000)}
+function btn(text,fn,cls=''){let b=document.createElement('button');b.type='button';b.textContent=text;b.onclick=fn;b.className=cls;return b}
+function change(fn){sync();fn();save();render()}
+function render(){
+ const k=past||db.current,a=db.days[k],n=a.filter(t=>t.done).length,left=a.length-n;
+ $('date').textContent=label(k);$('heading').textContent=past?'지난 할 일':'오늘의 할 일';
+ $('progress').textContent=a.length&&left===0?'모두 끝냈어요! 🎉':n+' / '+a.length+'개 완료';
+ $('fill').style.width=(a.length?n/a.length*100:0)+'%';
+ $('count').textContent='남은 일 '+left+'개';$('add').hidden=!!past;
+ $('history').textContent=past?'← 오늘로 돌아가기':'▤ 날짜별 기록';
+ $('toggle').hidden=!n;$('toggle').textContent=hide?'완료 보기 ('+n+')':'완료 숨기기';
+ const list=$('list');list.replaceChildren();
+ for(const t of [...a].sort((a,b)=>a.done-b.done)){
+  if(hide&&t.done)continue;
+  const r=document.createElement('div');r.className='row'+(t.done?' done':'');
+  function toggle(){if(past)return;sync();if(db.days[db.current].includes(t))change(()=>t.done=!t.done)}
+  const c=btn(t.done?'✓':'',toggle,'check');c.setAttribute('role','checkbox');c.setAttribute('aria-checked',String(t.done));c.setAttribute('aria-label',t.text);c.disabled=!!past;
+  const name=btn(t.text,toggle,'task');r.append(c,name);
+  if(t.carry){let b=document.createElement('span');b.className='badge';b.textContent='이월';r.append(b)}
+  if(!past){const m=btn('•••',()=>edit(t),'more');m.setAttribute('aria-label','수정 또는 삭제');r.append(m)}
+  list.append(r)
+ }
+ if(!list.children.length)list.innerHTML='<div class="empty"><strong>'+(a.length?'오늘 할 일을 다 마쳤어요!':past?'기록된 일이 없어요':'오늘은 무엇부터 해볼까요?')+'</strong>'+(a.length?'잠깐 쉬어 가도 좋아요.':past?'':'위에 할 일을 적고 추가해 보세요.')+'</div>'
+}
+$('add').onsubmit=e=>{e.preventDefault();let text=$('new').value.trim();if(!text)return;change(()=>db.days[db.current].push({text,done:false,carry:false}));$('new').value='';$('new').focus()};
+$('toggle').onclick=()=>{hide=!hide;render()};
+const modal=$('modal');
+function popup(title){modal.replaceChildren();let h=document.createElement('h2');h.textContent=title;modal.append(h);modal.showModal()}
+function closeBox(){modal.close()}
+function edit(t){
+ sync();const a=db.days[db.current];if(!a.includes(t))return;
+ popup('할 일 수정');const i=document.createElement('input');i.value=t.text;i.maxLength=1000;
+ function commit(){if(!i.value.trim())return;closeBox();if(roll()){render();notice('날짜가 바뀌었어요. 다시 수정해 주세요.');return}change(()=>t.text=i.value.trim())}
+ i.onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing)commit()};
+ const actions=document.createElement('div');actions.className='actions';
+ actions.append(btn('삭제',()=>{if(confirm('이 할 일을 삭제할까요?')){closeBox();if(roll()){render();return}change(()=>a.splice(a.indexOf(t),1))}},'danger'),btn('취소',closeBox),btn('저장',commit,'primary'));modal.append(i,actions);i.focus()
+}
+$('history').onclick=()=>{
+ sync();if(past){past=null;hide=false;render();return}
+ popup('날짜별 기록');
+ for(const k of Object.keys(db.days).sort().reverse()){
+ const a=db.days[k],b=btn(k===db.current?'오늘':label(k),()=>{past=k===db.current?null:k;hide=false;closeBox();render()},'history');
+ const s=document.createElement('span');s.textContent=a.filter(t=>t.done).length+' / '+a.length+' 완료';b.append(s);modal.append(b)}
+ modal.append(btn('닫기',closeBox))
+};
+function download(name,data,type){
+ const url=URL.createObjectURL(new Blob([data],{type})),a=document.createElement('a');a.href=url;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000)
+}
+$('daySave').onclick=()=>{sync();const k=past||db.current;download('하루한장_'+k+'.txt','\uFEFF'+label(k)+'\r\n\r\n'+db.days[k].map(t=>(t.done?'[✓] ':'[ ] ')+t.text+(t.carry?' (이월)':'')).join('\r\n'),'text/plain;charset=utf-8')};
+$('backup').onclick=()=>{sync();download('하루한장_전체_'+db.current+'.json',JSON.stringify(db,null,2),'application/json')};
+$('restore').onclick=()=>$('file').click();
+$('file').onchange=async e=>{
+ const f=e.target.files[0];if(!f)return;e.target.value='';
+ try{const o=JSON.parse(await f.text());if(!valid(o)||o.current>day())throw Error();
+ if(!confirm('백업 파일의 '+Object.keys(o.days).length+'일치 기록으로 현재 목록과 기록을 모두 바꿀까요? 기존 기록을 보관하려면 취소 후 전체 백업을 먼저 받아 주세요.'))return;
+ db=o;blocked=false;past=null;hide=false;roll();save();render();notice('백업을 불러왔어요.')
+ }catch{alert('올바른 하루 한 장 전체 백업 파일인지 날짜와 형식을 확인해 주세요.')}
+};
+roll();render();setInterval(sync,10000);window.addEventListener('focus',sync);window.addEventListener('pageshow',sync);document.addEventListener('visibilitychange',()=>{if(!document.hidden)sync()});
+
+if(/iPhone|iPad/.test(navigator.userAgent)&&!navigator.standalone)$('tip').hidden=false;
+const statusEl=$('offline');
+if('serviceWorker' in navigator && location.protocol!=='file:'){
+ statusEl.textContent='오프라인 사용 준비 중…';
+ navigator.serviceWorker.register('./sw.js',{updateViaCache:'none'}).then(async reg=>{
+ const check=()=>{if(reg.installing)reg.installing.addEventListener('statechange',e=>{if(e.target.state==='redundant'&&!reg.active)statusEl.textContent='인터넷 연결 후 다시 열어 주세요.'})};
+ check();reg.onupdatefound=check;
+ await navigator.serviceWorker.ready;statusEl.textContent='✓ 오프라인 사용 가능';
+ }).catch(()=>statusEl.textContent='오프라인 준비 실패 · 인터넷 연결 후 다시 열어 주세요.');
+}else statusEl.textContent='오프라인 설치는 HTTPS 주소에서 가능해요.';
+</script>
+</html>
